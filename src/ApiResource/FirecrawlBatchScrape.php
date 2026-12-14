@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
+use Dmstr\ApiPlatformUtils\Metadata\CustomAction;
 use Dmstr\Firecrawl\OpenApi\OpenApiTag;
 use Dmstr\Firecrawl\Passthru\Operation;
 use Dmstr\Firecrawl\Security\FirecrawlPermissions;
@@ -53,6 +54,7 @@ use Dmstr\Firecrawl\State\Passthru\BatchScrapeProcessor;
             deserialize: false,
             validate: false,
             name: self::OPERATION,
+            extraProperties: [CustomAction::MARKER => true],
             processor: BatchScrapeProcessor::class,
         ),
     ],

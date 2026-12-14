@@ -21,8 +21,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * The provider reads the row (404 for an unknown id). Before a job exists:
  *  - the raw body is validated against `FirecrawlJob/import.input.json`
- *    ({@see InputBodyValidator}: 400 malformed JSON, 422 schema violation),
- *    because JobQueueService cannot see the bundle's schemas;
+ *    ({@see InputBodyValidator}: 400 malformed JSON, 422 schema violation);
  *  - the row must be a `crawl` or `batch_scrape` in status `completed` with
  *    a remote id, and `deleteVanished` is rejected on a batch scrape (422,
  *    {@see JobImporter::assertImportable()});
@@ -32,6 +31,9 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * The job input is
  * `{"firecrawlJob": "<row uuid>", "collection": "<collection uuid>", "deleteVanished": bool}`.
+ * It is queued without an operation name: it is not the request body, so
+ * JobQueueService must not validate it against `import.input.json`
+ * (which has no `firecrawlJob` and forbids additional properties).
  *
  * @implements ProcessorInterface<FirecrawlJob, Job>
  */
@@ -66,7 +68,6 @@ final class FirecrawlJobImportProcessor implements ProcessorInterface
                 'collection' => $target->collectionId,
                 'deleteVanished' => $deleteVanished,
             ],
-            FirecrawlJob::OPERATION_IMPORT,
         );
     }
 }

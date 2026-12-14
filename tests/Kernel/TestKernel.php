@@ -18,7 +18,6 @@ use Dmstr\Firecrawl\Tests\Fixtures\FirecrawlSecrets;
 use Dmstr\Firecrawl\Tests\Fixtures\InMemoryPageImporter;
 use Dmstr\OpenApiJsonSchema\OpenApi\OperationInputSchemaDecorator;
 use Dmstr\OpenApiJsonSchema\OpenApiJsonSchemaBundle;
-use Dmstr\OpenApiJsonSchema\Service\OperationInputSchemaResolver;
 use Dmstr\SymfonyJobQueue\Message\JobMessage;
 use Dmstr\SymfonyJobQueue\SymfonyJobQueueBundle;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
@@ -51,8 +50,8 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  *   dmstr/symfony-job-queue-bundle, dmstr/openapi-json-schema-bundle and
  *   dmstr/api-platform-utils-bundle with the insecure test key
  *   {@see FirecrawlSecrets::INSECURE_TEST_KEY}; the host-side services
- *   these bundles expect: an {@see OperationInputSchemaResolver} and the
- *   {@see OperationInputSchemaDecorator} on the OpenAPI factory.
+ *   these bundles expect: the {@see OperationInputSchemaDecorator} on the
+ *   OpenAPI factory.
  * - Monolog with the bundle's channel `firecrawl` (prepended by the bundle)
  *   and a null handler, Messenger with the `async` transport in memory (no
  *   worker runs; tests run queued jobs themselves), `cache.app` as an array
@@ -294,12 +293,6 @@ final class TestKernel extends Kernel implements CompilerPassInterface
         // the recorded calls.
         $services->set(InMemoryPageImporter::class)->public();
         $services->alias(PageImporterInterface::class, InMemoryPageImporter::class);
-
-        // The application's input-schema resolver, required by
-        // dmstr/symfony-job-queue-bundle. It knows no schema directory of its
-        // own; the bundles register their schemas with resolvers of their own.
-        $services->set(OperationInputSchemaResolver::class)
-            ->arg('$schemaBasePaths', []);
 
         // The application's OpenAPI decorator that turns the resolved input
         // schemas into request bodies (dmstr/openapi-json-schema-bundle ships
