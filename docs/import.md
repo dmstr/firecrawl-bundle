@@ -29,7 +29,7 @@ The value objects carry strings only, so the bundle never sees the application's
 
 `collection` is the name the bundle uses for the import target; what it is (a folder, a knowledge base, a tag) is the application's business.
 
-The expected matching: the implementation looks a page up by its normalised URL among the documents it imported from Firecrawl, never among uploaded documents. Not found is `created`; found with the same content (for example the same sha256 of the Markdown) is `skipped`; found with different content is `replaced` in place, keeping the document's id. Pages that did not change on the site may still differ byte for byte between two crawls (timestamps, dynamic content); they then count as `replaced`, never as lost.
+The expected matching: the implementation looks a page up by its normalised URL among the documents it imported from Firecrawl, never among uploaded documents. Not found is `created`; found with the same content (for example the same sha256 of the Markdown) and fully processed (for example embedded) is `skipped`; found with different content, or with the same content but not fully processed because an earlier attempt failed, is `replaced` in place, keeping the document's id. Pages that did not change on the site may still differ byte for byte between two crawls (timestamps, dynamic content); they then count as `replaced`, never as lost.
 
 ## Importing a job
 

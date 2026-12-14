@@ -17,7 +17,7 @@ The three Firecrawl tools contact Firecrawl through the connection named in `con
 
 ## Sample job
 
-Repeating regions can only be found by comparing pages, so one start URL starts a small crawl from it, and several start URLs a batch scrape of exactly these pages (`Onboarding\SamplePageFetcher`). `crawl_sample_start` returns at once; `crawl_sample_analyze` waits for the job. A tool call has to end before the MCP client gives up and within the PHP request timeout (typically 60 s), so it polls for at most 20 s; a job that is not done by then answers `status: pending` with its progress, and the next call with the same `jobId` continues.
+Repeating regions can only be found by comparing pages, so one start URL starts a small crawl from it, and several start URLs a batch scrape of exactly these pages (`Onboarding\SamplePageFetcher`). `crawl_sample_start` returns at once; `crawl_sample_analyze` waits for the job. A tool call has to end before the MCP client gives up (many MCP clients wait about 30 s; raise the `timeout` of the `mcp` connection if needed) and within the PHP request timeout (typically 60 s), so it polls for at most 20 s; a job that is not done by then answers `status: pending` with its progress, and the next call with the same `jobId` continues. Firecrawl keeps the sample job's results for 24 h by default, so a `jobId` can be resumed only within that time.
 
 ## Boilerplate analysis
 

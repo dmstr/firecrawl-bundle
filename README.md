@@ -8,7 +8,7 @@ Symfony bundle for self-hosted [Firecrawl](https://github.com/firecrawl/firecraw
 
 ## Installation
 
-Requirements: PHP >= 8.5 with `ext-dom` and `ext-mbstring`, Symfony 7.4 with SecurityBundle, MonologBundle and Messenger, API Platform 4.4, Doctrine ORM 3 with DoctrineMigrationsBundle, PostgreSQL, and the dmstr bundles [api-configuration-bundle](https://github.com/dmstr/api-configuration-bundle), [api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle), [openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) and [symfony-job-queue-bundle](https://github.com/dmstr/symfony-job-queue-bundle), installed as dependencies.
+Requirements: PHP >= 8.5 with `ext-dom` and `ext-mbstring`, Symfony 7.4 with SecurityBundle, MonologBundle, Messenger and ExpressionLanguage, API Platform 4.4, Doctrine ORM 3 with DoctrineMigrationsBundle, PostgreSQL, and the dmstr bundles [api-configuration-bundle](https://github.com/dmstr/api-configuration-bundle), [api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle), [openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) and [symfony-job-queue-bundle](https://github.com/dmstr/symfony-job-queue-bundle), installed as dependencies.
 
 ```bash
 composer require dmstr/firecrawl-bundle

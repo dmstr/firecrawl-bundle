@@ -8,7 +8,7 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 
 ### Changed
 
-- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, permissions, connections, console commands, client, pass-through, jobs, import, crawl profiles, crawl onboarding, architecture, migrations, upgrading, development). The previously undocumented crawl profiles, the `file-converter` connection type and its seed command are documented now.
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, permissions, connections, console commands, client, pass-through, jobs, import, crawl profiles, crawl onboarding, architecture, migrations, upgrading, development). Crawl profiles, the `file-converter` connection type and its seed command, so far only named in the README, are documented in detail now.
 - The configuration example uses the environment variable `CREDENTIALS_ENCRYPTION_KEY`, the name `dmstr:generate-encryption-key` of dmstr/api-platform-utils-bundle prints; the README said `CREDENTIAL_ENCRYPTION_KEY`.
 - The permission table names `GET /api/admin/crawl_url_lists`, which also requires `firecrawl:profile:manage`.
 - The package description and the bundle class docblock name the `file-converter` connection type, the import port, crawl profiles and the onboarding tools.

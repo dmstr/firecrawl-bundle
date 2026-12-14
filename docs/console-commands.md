@@ -4,7 +4,7 @@
 
 [Documentation index](README.md) · [Package README](../README.md)
 
-The bundle ships 15 commands. Their names are public API, the `app:crawl:` prefix included. A connection option (`--connection`, `-c`) takes an IRI, a full or partial UUID or a name of an active `firecrawl` connection and defaults to the single active one. The commands check no permissions.
+The bundle ships 15 commands. Their names are public API, the `app:crawl:` prefix included. A connection option (`--connection`, `-c`) takes an IRI, a full or partial UUID or a name of an active `firecrawl` connection. On the commands that need exactly one connection (the pass-through twins, `firecrawl:jobs:start`, `firecrawl:crawl-profile:import`) it defaults to the single active one; on `firecrawl:jobs` and `firecrawl:jobs:scan` it is only a filter, and leaving it out means all connections. The commands check no permissions.
 
 | Command | Purpose | Details |
 |---|---|---|

@@ -16,7 +16,7 @@ One Firecrawl instance. The schema branch is [`schema.json`](../schema.json) (dr
 | `type` | `"firecrawl"` | yes | connection type (read-only) |
 | `endpoint_type` | `"rest"` | yes | endpoint type (read-only) |
 | `base_url` | URI, `^https?://` | yes | base URL of the instance; the client appends `/v2/...` |
-| `api_key` | string, min. 1 | no | `writeOnly`: encrypted at rest and masked as `********` in responses; the client sends `Authorization: Bearer` only when it is set |
+| `api_key` | string, min. 1 | no | `writeOnly`: encrypted at rest and masked as `********` in responses (reading connections needs the permission `apiconfig:read` of dmstr/api-configuration-bundle); the client sends `Authorization: Bearer` only when it is set |
 | `timeout` | integer 1 to 55 | no | HTTP timeout and maximum duration per request, default 30 |
 | `verify_ssl` | boolean | no | verify the TLS certificate and host name, default `true` |
 
@@ -39,7 +39,7 @@ No other properties are allowed. Example:
 
 The timeout is capped at 55 seconds because synchronous scrape and map requests are served within the PHP request timeout of the web server, typically 60 seconds (for example php-fpm's `request_terminate_timeout`): a longer client timeout would let the server kill the worker before the client can report the timeout as an error.
 
-Names of `firecrawl` connections are unique among `firecrawl` connections (`FirecrawlConnectionNameUnique`, violation on `name`); other connection types may reuse a name. Wherever the bundle takes a connection reference (`apiConfiguration`, `--connection`, `connection`), it accepts an IRI, a full or partial UUID or a name of an active `firecrawl` connection; without one it uses the single active connection and fails with 422 when there is none or several.
+Names of `firecrawl` connections are unique among `firecrawl` connections (`FirecrawlConnectionNameUnique`, violation on `name`); other connection types may reuse a name. Wherever the bundle takes a connection reference (`apiConfiguration`, `--connection`, `connection`), it accepts an IRI, a full or partial UUID or a name of an active `firecrawl` connection. Where an operation needs exactly one connection (pass-through, starting a job, `firecrawl:crawl-profile:import`, the onboarding tools), it uses the single active connection without a reference and fails with 422 when there is none or several. Where the reference is a filter (`firecrawl:jobs`, `firecrawl:jobs:scan` and the scan body), leaving it out means all connections.
 
 ### Health probe
 
