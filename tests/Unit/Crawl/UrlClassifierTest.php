@@ -120,15 +120,15 @@ final class UrlClassifierTest extends TestCase
     {
         $c = self::classifier();
 
-        self::assertSame('xlsx', $c->fileExtensionFromHeaders(['content-disposition' => ['attachment; filename="Liste Kalkung.xlsx"'], 'content-type' => ['application/octet-stream']]));
-        self::assertNull($c->fileExtensionFromHeaders(['content-disposition' => ['attachment; filename="Merkblatt.docx"']]), 'not a file extension of the profile');
-        self::assertSame('pdf', $c->fileExtensionFromHeaders(['content-disposition' => ["attachment; filename*=UTF-8''F%C3%B6rderung.pdf"]]));
+        self::assertSame('xlsx', $c->fileExtensionFromHeaders(['content-disposition' => ['attachment; filename="Price list.xlsx"'], 'content-type' => ['application/octet-stream']]));
+        self::assertNull($c->fileExtensionFromHeaders(['content-disposition' => ['attachment; filename="Leaflet.docx"']]), 'not a file extension of the profile');
+        self::assertSame('pdf', $c->fileExtensionFromHeaders(['content-disposition' => ["attachment; filename*=UTF-8''R%C3%A9sum%C3%A9.pdf"]]));
         self::assertSame('xlsx', $c->fileExtensionFromHeaders(['content-type' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']]));
         self::assertSame('pdf', $c->fileExtensionFromHeaders(['content-type' => ['application/pdf; charset=binary']]));
         self::assertNull($c->fileExtensionFromHeaders(['content-type' => ['text/html; charset=UTF-8']]));
-        self::assertSame('Förderung.pdf', UrlClassifier::fileName(['content-disposition' => ["attachment; filename*=UTF-8''F%C3%B6rderung.pdf"]]));
-        self::assertSame('Bericht März.pdf', UrlClassifier::fileName(['content-disposition' => ["attachment; filename=\"Bericht.pdf\"; filename*=UTF-8''Bericht%20M%C3%A4rz.pdf"]]), 'filename* wins over the fallback');
-        self::assertSame('März.pdf', UrlClassifier::fileName(['content-disposition' => ["attachment; filename*=ISO-8859-1''M%E4rz.pdf"]]));
+        self::assertSame('Résumé.pdf', UrlClassifier::fileName(['content-disposition' => ["attachment; filename*=UTF-8''R%C3%A9sum%C3%A9.pdf"]]));
+        self::assertSame('Report Noël.pdf', UrlClassifier::fileName(['content-disposition' => ["attachment; filename=\"Report.pdf\"; filename*=UTF-8''Report%20No%C3%ABl.pdf"]]), 'filename* wins over the fallback');
+        self::assertSame('Noël.pdf', UrlClassifier::fileName(['content-disposition' => ["attachment; filename*=ISO-8859-1''No%EBl.pdf"]]));
         self::assertSame('100%25.pdf', UrlClassifier::fileName(['content-disposition' => ['attachment; filename="100%25.pdf"']]), 'a plain filename is not percent-decoded');
         self::assertSame('a.pdf', UrlClassifier::fileName(['content-disposition' => ['attachment; filename=a.pdf']]));
         self::assertNull(UrlClassifier::fileName(['content-disposition' => ['inline']]));

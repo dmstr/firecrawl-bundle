@@ -9,8 +9,8 @@ namespace Dmstr\Firecrawl\Crawl;
 /**
  * Deterministic file name of a crawled page: the path of its URL in lower-case
  * words, `.html` dropped, a short hash of the query string if there is one.
- * `/de-de/p/anwendungen/briefschaften-54.html` becomes
- * `de-de-p-anwendungen-briefschaften-54.md`.
+ * `/en-us/p/products/letterheads-54.html` becomes
+ * `en-us-p-products-letterheads-54.md`.
  */
 final class PageFilename
 {

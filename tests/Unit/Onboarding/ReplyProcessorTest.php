@@ -56,7 +56,7 @@ final class ReplyProcessorTest extends TestCase
     {
         $input = new ReplyInput();
         $input->step = 'boilerplate';
-        $input->message = 'Bitte auswählen.';
+        $input->message = 'Please choose.';
         $input->form = $form;
         $input->plan = $plan;
         $input->openQuestions = [];
