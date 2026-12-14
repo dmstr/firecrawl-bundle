@@ -23,7 +23,7 @@ Symfony bundle for self-hosted [Firecrawl](https://github.com/firecrawl/firecraw
 - Symfony 7.4 (FrameworkBundle, SecurityBundle, MonologBundle, Messenger), Doctrine ORM 3 with DBAL 3 and DoctrineMigrationsBundle
 - PostgreSQL: the migrations create `UUID`, `JSON` and `TIMESTAMP WITH TIME ZONE` columns and use a PL/pgSQL block
 - API Platform `^4.4.8`
-- The dmstr bundles it builds on, installed as dependencies: [`dmstr/api-configuration-bundle`](https://github.com/dmstr/api-configuration-bundle) `^0.9` (connections), [`dmstr/openapi-json-schema-bundle`](https://github.com/dmstr/openapi-json-schema-bundle) `^0.6` (input schemas), [`dmstr/api-platform-utils-bundle`](https://github.com/dmstr/api-platform-utils-bundle) `^0.11` and [`dmstr/symfony-job-queue-bundle`](https://github.com/dmstr/symfony-job-queue-bundle) `^0.8` (background jobs on Messenger)
+- The dmstr bundles it builds on, installed as dependencies: [`dmstr/api-configuration-bundle`](https://github.com/dmstr/api-configuration-bundle) `^0.9` (connections), [`dmstr/openapi-json-schema-bundle`](https://github.com/dmstr/openapi-json-schema-bundle) `^0.7.0` (input schemas), [`dmstr/api-platform-utils-bundle`](https://github.com/dmstr/api-platform-utils-bundle) `^0.11` and [`dmstr/symfony-job-queue-bundle`](https://github.com/dmstr/symfony-job-queue-bundle) `^0.8` (background jobs on Messenger)
 - An implementation of `Dmstr\Firecrawl\Import\PageImporterInterface`, see [Bundle and application](#bundle-and-application)
 - A security voter for the bundle's permissions, see [Security](#security)
 - Optional: [`dmstr/mcp-endpoint-bundle`](https://github.com/dmstr/mcp-endpoint-bundle) to serve the crawl onboarding MCP tools
