@@ -19,15 +19,15 @@ use Symfony\Component\HttpFoundation\Request;
  * type `firecrawl_job_scan`, run by
  * {@see \Dmstr\Firecrawl\JobProcessor\FirecrawlJobScanJobProcessor}.
  *
- * JobQueueService validates only against schemas below the app's own entity
- * directory and cannot see the bundle's `FirecrawlJob/scan.input.json`, so
- * the raw body is validated here first ({@see InputBodyValidator}: 400
+ * The raw body is validated here first ({@see InputBodyValidator}: 400
  * malformed JSON, 422 schema violation), and the optional connection is
  * resolved before a job exists (422 for unknown, inactive, ambiguous or
  * non-`firecrawl` connections).
  *
  * The job input is `{}` (all `firecrawl` connections) or
- * `{"apiConfiguration": "<connection uuid>"}`.
+ * `{"apiConfiguration": "<connection uuid>"}`. It is queued with the
+ * operation name, so JobQueueService validates it once more against
+ * `FirecrawlJob/scan.input.json` through the input-schema resolver chain.
  *
  * @implements ProcessorInterface<null, Job>
  */

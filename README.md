@@ -23,7 +23,7 @@ Symfony bundle for self-hosted [Firecrawl](https://github.com/firecrawl/firecraw
 - Symfony 7.4 (FrameworkBundle, SecurityBundle, MonologBundle, Messenger), Doctrine ORM 3 with DBAL 3 and DoctrineMigrationsBundle
 - PostgreSQL: the migrations create `UUID`, `JSON` and `TIMESTAMP WITH TIME ZONE` columns and use a PL/pgSQL block
 - API Platform `^4.4.8`
-- The dmstr bundles it builds on, installed as dependencies: [`dmstr/api-configuration-bundle`](https://github.com/dmstr/api-configuration-bundle) `^0.7` (connections), [`dmstr/openapi-json-schema-bundle`](https://github.com/dmstr/openapi-json-schema-bundle) `^0.5` (input schemas), [`dmstr/api-platform-utils-bundle`](https://github.com/dmstr/api-platform-utils-bundle) `^0.6` and [`dmstr/symfony-job-queue-bundle`](https://github.com/dmstr/symfony-job-queue-bundle) `^0.6` (background jobs on Messenger)
+- The dmstr bundles it builds on, installed as dependencies: [`dmstr/api-configuration-bundle`](https://github.com/dmstr/api-configuration-bundle) `^0.9` (connections), [`dmstr/openapi-json-schema-bundle`](https://github.com/dmstr/openapi-json-schema-bundle) `^0.6` (input schemas), [`dmstr/api-platform-utils-bundle`](https://github.com/dmstr/api-platform-utils-bundle) `^0.11` and [`dmstr/symfony-job-queue-bundle`](https://github.com/dmstr/symfony-job-queue-bundle) `^0.8` (background jobs on Messenger)
 - An implementation of `Dmstr\Firecrawl\Import\PageImporterInterface`, see [Bundle and application](#bundle-and-application)
 - A security voter for the bundle's permissions, see [Security](#security)
 - Optional: [`dmstr/mcp-endpoint-bundle`](https://github.com/dmstr/mcp-endpoint-bundle) to serve the crawl onboarding MCP tools
@@ -82,8 +82,8 @@ The bundles this one builds on expect a few things from the host application tha
 
 - the parameter `app.oauth.redirect_uri`, the OAuth callback URL of dmstr/api-configuration-bundle (its authorize provider, callback controller and redirect listener inject it);
 - the encryption key `dmstr_api_platform_utils.credential_encryption.key` of dmstr/api-platform-utils-bundle (required, base64-encoded, generated with `sodium_crypto_secretbox_keygen()`), which encrypts connection secrets such as the Firecrawl `api_key` and crawl profile logins;
-- a service `Dmstr\OpenApiJsonSchema\Service\OperationInputSchemaResolver`: dmstr/symfony-job-queue-bundle injects this class into its `JobQueueService`, and dmstr/openapi-json-schema-bundle does not register it. It is the application's own resolver; with no schema directory of its own, `$schemaBasePaths` may be empty, because the bundles register their schemas with resolvers of their own;
-- the decorator `Dmstr\OpenApiJsonSchema\OpenApi\OperationInputSchemaDecorator` on `api_platform.openapi.factory`, which dmstr/openapi-json-schema-bundle ships unregistered. Without it the OpenAPI document has no request bodies for the bundle's operations; validation of request bodies works either way.
+- the decorator `Dmstr\OpenApiJsonSchema\OpenApi\OperationInputSchemaDecorator` on `api_platform.openapi.factory`, which dmstr/openapi-json-schema-bundle ships unregistered. Without it the OpenAPI document has no request bodies for the bundle's operations; validation of request bodies works either way;
+- `api_platform.serializer.hydra_prefix: true`, because the per-caller discovery filter of dmstr/api-platform-utils-bundle reads the Hydra documentation by its `hydra:` keys; without the prefix `/api/docs.jsonld` is answered without classes. Alternatively switch the filter off with `dmstr_api_platform_utils.discovery.filter_operations_by_security: false`.
 
 ```yaml
 # config/services.yaml
@@ -91,10 +91,6 @@ parameters:
     app.oauth.redirect_uri: 'https://app.example.org/api/oauth/callback'
 
 services:
-    Dmstr\OpenApiJsonSchema\Service\OperationInputSchemaResolver:
-        arguments:
-            $schemaBasePaths: []
-
     Dmstr\OpenApiJsonSchema\OpenApi\OperationInputSchemaDecorator:
         decorates: api_platform.openapi.factory
         arguments:
@@ -106,6 +102,13 @@ services:
 dmstr_api_platform_utils:
     credential_encryption:
         key: '%env(CREDENTIAL_ENCRYPTION_KEY)%'
+```
+
+```yaml
+# config/packages/api_platform.yaml
+api_platform:
+    serializer:
+        hydra_prefix: true
 ```
 
 ### Bundle options
@@ -131,6 +134,10 @@ Security (`config/packages/security.yaml`): the bundle's routes live below `/api
 | `firecrawl:profile:manage` | every operation of `/api/admin/crawl_profiles` (a profile holds a site's login) |
 
 The application lists the roles of each permission under its key in `za7_core.permissions`; the bundle knows no role names. A permission without a map entry is denied for everyone.
+
+The discovery documents (the OpenAPI document, the Hydra documentation `/api/docs.jsonld`, the entrypoint `/api`) are filtered per caller by dmstr/api-platform-utils-bundle: an operation of the bundle is listed only for a caller whose permissions allow it, so a client reads them after login. Calling an operation is unaffected.
+
+The action operations below a resource carry `extraProperties: ['custom_action' => true]` (`Dmstr\ApiPlatformUtils\Metadata\CustomAction::MARKER`), so `/api/docs.jsonld` lists them as `schema:Action` with the operation name as `hydra:title`: the four pass-through operations (`firecrawl_scrape`, `firecrawl_map`, `firecrawl_crawl`, `firecrawl_batch_scrape`), `firecrawl_job_sync`, `firecrawl_job_scan`, `firecrawl_job_import`, `crawl_profile_discover`, `crawl_profile_crawl` and `crawl_profile_import`. The job start (`POST /api/refs/firecrawl_jobs`) is an ordinary create operation.
 
 ### Prepended configuration
 

@@ -15,6 +15,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use Dmstr\ApiConfiguration\Entity\ApiConfiguration;
+use Dmstr\ApiPlatformUtils\Metadata\CustomAction;
 use Dmstr\Firecrawl\OpenApi\OpenApiTag;
 use Dmstr\Firecrawl\Security\FirecrawlPermissions;
 use Dmstr\Firecrawl\State\FirecrawlJobImportProcessor;
@@ -113,6 +114,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             deserialize: false,
             validate: false,
             name: self::OPERATION_SYNC,
+            extraProperties: [CustomAction::MARKER => true],
             processor: FirecrawlJobSyncProcessor::class,
             throwOnNotFound: true,
         ),
@@ -132,6 +134,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             deserialize: false,
             validate: false,
             name: self::OPERATION_SCAN,
+            extraProperties: [CustomAction::MARKER => true],
             processor: FirecrawlJobScanProcessor::class,
         ),
         new Post(
@@ -150,6 +153,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             deserialize: false,
             validate: false,
             name: self::OPERATION_IMPORT,
+            extraProperties: [CustomAction::MARKER => true],
             processor: FirecrawlJobImportProcessor::class,
             throwOnNotFound: true,
         ),

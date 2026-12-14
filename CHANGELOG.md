@@ -4,6 +4,29 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [0.2.0] - Unreleased
+
+Makes the bundle installable next to the current dmstr dependency lines. It is a minor release because the raised minimums drop the old lines: an application that pins one of the older versions stays on 0.1.0. Upgrade: raise the constraint on this bundle and update the four dmstr bundles together with it (`composer update 'dmstr/*'`), set `api_platform.serializer.hydra_prefix: true` (or switch the discovery filter of dmstr/api-platform-utils-bundle off), run `bin/console cache:pool:clear cache.app` after the update as dmstr/api-configuration-bundle 0.8.0 asks, and follow the upgrade notes in the changelogs of those bundles. No migration of this bundle.
+
+### Changed
+
+- **Breaking:** the dmstr dependencies are raised to `dmstr/api-configuration-bundle` `^0.9` (was `^0.7`), `dmstr/api-platform-utils-bundle` `^0.11` (was `^0.6`), `dmstr/openapi-json-schema-bundle` `^0.6` (was `^0.5`) and `dmstr/symfony-job-queue-bundle` `^0.8` (was `^0.6`). What these releases change for clients and hosts is in their changelogs; the parts that reach the bundle's API are listed here.
+- The ten action operations of the bundle carry `extraProperties: ['custom_action' => true]` (`Dmstr\ApiPlatformUtils\Metadata\CustomAction::MARKER`): the pass-through operations `POST /api/firecrawl/scrape`, `/map`, `/crawl` and `/batch_scrape`, the job reference actions `POST /api/refs/firecrawl_jobs/{id}/sync`, `/scan` and `/{id}/import`, and the crawl profile actions `POST /api/admin/crawl_profiles/{id}/discover`, `/crawl` and `/import`. dmstr/api-platform-utils-bundle 0.8 and later list an operation as `schema:Action` in `/api/docs.jsonld` only with this marker, so these operations keep `@type` `schema:Action` and their operation name as `hydra:title`, as with the former path heuristic, and admin clients keep listing them as actions. No other operation is marked; the job start `POST /api/refs/firecrawl_jobs` stays an ordinary create operation.
+- Discovery documents follow dmstr/api-platform-utils-bundle 0.9 to 0.11: the OpenAPI document, `/api/docs.jsonld`, the entrypoint `/api` and `/api/contexts/Entrypoint` show each caller only the bundle's operations its permissions allow. A caller without the `firecrawl:*` permissions sees fewer or none of the bundle's operations; the operations themselves, their security and their responses are unchanged. Clients reload these documents after login. The filter needs `api_platform.serializer.hydra_prefix: true`; without it `/api/docs.jsonld` is answered without classes.
+- The import job (`firecrawl_job_import`) is queued without an operation name, because its job input (`firecrawlJob`, `collection`, `deleteVanished`) is not the request body; dmstr/symfony-job-queue-bundle 0.7 would otherwise validate it against `import.input.json` and reject every import with 422. The scan job (`firecrawl_job_scan`) is still queued with its operation name, so the job queue now validates its input against `scan.input.json` through the input-schema resolver chain. The bundle validates the request bodies itself first, as before, so the endpoints answer as in 0.1.0: malformed JSON 400, a schema violation, an unusable connection or an unimportable job 422, and no job is created.
+- The application no longer registers a service `Dmstr\OpenApiJsonSchema\Service\OperationInputSchemaResolver` for the job queue: dmstr/symfony-job-queue-bundle 0.7 takes the `InputSchemaValidator` of dmstr/openapi-json-schema-bundle instead. An existing registration does no harm and can be removed.
+
+### Development
+
+- `tests/Unit/Metadata/CustomActionMarkerTest.php` pins the marked operations; `tests/Integration/CustomActionHydraDocumentationTest.php` proves that they are `schema:Action` in `/api/docs.jsonld` for a caller with all permissions and that a caller with only `firecrawl:job:read` sees none of them.
+- The test kernel no longer registers `OperationInputSchemaResolver`.
+- `phpunit.dist.xml` ignores indirect deprecations, that is deprecations third-party code raises in third-party code (dmstr/api-platform-utils-bundle 0.11 calls `SplObjectStorage::contains()` and `attach()`, deprecated in PHP 8.5); deprecations raised in or through `src/` still fail the run.
+
+### Requirements
+
+- PHP >= 8.5 with `ext-dom` and `ext-mbstring`, Symfony 7.4, `api-platform/core` >=4.4.8 (^4.4.8), Doctrine ORM 3, Doctrine DBAL 3, PostgreSQL.
+- `dmstr/api-configuration-bundle` ^0.9, `dmstr/api-platform-utils-bundle` ^0.11, `dmstr/openapi-json-schema-bundle` ^0.6, `dmstr/symfony-job-queue-bundle` ^0.8.
+
 ## [0.1.0] - 2026-11-25
 
 Initial public release.
@@ -27,4 +50,5 @@ Initial public release.
 - PHP >= 8.5 with `ext-dom` and `ext-mbstring`, Symfony 7.4, `api-platform/core` >=4.4.8 (^4.4.8), Doctrine ORM 3, Doctrine DBAL 3, PostgreSQL.
 - `dmstr/api-configuration-bundle` ^0.7, `dmstr/api-platform-utils-bundle` ^0.6, `dmstr/openapi-json-schema-bundle` ^0.5, `dmstr/symfony-job-queue-bundle` ^0.6.
 
+[0.2.0]: https://github.com/dmstr/firecrawl-bundle/compare/0.1.0...master
 [0.1.0]: https://github.com/dmstr/firecrawl-bundle/releases/tag/0.1.0

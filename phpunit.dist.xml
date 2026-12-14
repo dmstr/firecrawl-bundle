@@ -32,7 +32,11 @@
              (as set by the GitHub Action) takes precedence -->
         <env name="DATABASE_URL" value="postgresql://app:app@127.0.0.1:5432/firecrawl_test?serverVersion=18&amp;charset=utf8"/>
     </php>
-    <source>
+    <!-- Indirect deprecations (raised by third-party code in third-party
+         code, e.g. SplObjectStorage::contains()/attach() in
+         dmstr/api-platform-utils-bundle on PHP 8.5) do not fail the run;
+         deprecations raised in or through src/ still do -->
+    <source ignoreIndirectDeprecations="true">
         <include>
             <directory>src</directory>
         </include>

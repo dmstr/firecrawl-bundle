@@ -18,6 +18,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use Dmstr\ApiConfiguration\Entity\ApiConfiguration;
+use Dmstr\ApiPlatformUtils\Metadata\CustomAction;
 use Dmstr\Firecrawl\Connection\FirecrawlExtension;
 use Dmstr\Firecrawl\Crawl\CrawlProfile as RuntimeProfile;
 use Dmstr\Firecrawl\OpenApi\OpenApiTag;
@@ -78,6 +79,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
             deserialize: false,
             validate: false,
             name: self::OPERATION_DISCOVER,
+            extraProperties: [CustomAction::MARKER => true],
             processor: CrawlProfileJobProcessor::class,
         ),
         new Post(
@@ -92,6 +94,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
             deserialize: false,
             validate: false,
             name: self::OPERATION_CRAWL,
+            extraProperties: [CustomAction::MARKER => true],
             processor: CrawlProfileJobProcessor::class,
         ),
         new Post(
@@ -106,6 +109,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
             deserialize: false,
             validate: false,
             name: self::OPERATION_IMPORT,
+            extraProperties: [CustomAction::MARKER => true],
             processor: CrawlProfileJobProcessor::class,
         ),
     ],
