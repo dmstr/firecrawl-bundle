@@ -21,10 +21,10 @@ final class PageFilenameTest extends TestCase
      */
     public static function urls(): iterable
     {
-        yield 'path with .html' => ['https://example.org/de-de/p/anwendungen/briefschaften-54.html', 'de-de-p-anwendungen-briefschaften-54.md'];
+        yield 'path with .html' => ['https://example.org/en-us/p/products/letterheads-54.html', 'en-us-p-products-letterheads-54.md'];
         yield 'root' => ['https://example.org/', 'index.md'];
         yield 'no path' => ['https://example.org', 'index.md'];
-        yield 'encoded umlaut and case' => ['https://example.org/%C3%9Cber/Uns', 'ber-uns.md'];
+        yield 'encoded accent and case' => ['https://example.org/%C3%89cole/Plans', 'cole-plans.md'];
         yield 'query' => ['https://example.org/list?page=2', 'list-'.substr(md5('page=2'), 0, 6).'.md'];
         yield 'query only' => ['https://example.org/?page=2', substr(md5('page=2'), 0, 6).'.md'];
     }

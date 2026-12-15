@@ -12,14 +12,16 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
 /**
- * Firecrawl v2 for dmstr/api-configuration-bundle: the `firecrawl`
- * connection type (schema branch and health probe), a REST client behind
+ * Firecrawl v2 for dmstr/api-configuration-bundle: the connection types
+ * `firecrawl` and `file-converter` (schema branches and health probes) with
+ * idempotent seed commands, a REST client behind
  * {@see Client\FirecrawlClientInterface} with a scriptable test fake, a
- * connection resolver, an input-body validator, the idempotent seed
- * command `firecrawl:connection:seed`, the synchronous pass-through
- * resources under `/api/firecrawl` and the job reference table
- * {@see Entity\Refs\FirecrawlJob} (`ref_firecrawl_job`), both with
- * console twins.
+ * connection resolver, an input-body validator, the synchronous
+ * pass-through resources under `/api/firecrawl` and the job reference table
+ * {@see Entity\Refs\FirecrawlJob} (`ref_firecrawl_job`), both with console
+ * twins, the import through {@see Import\PageImporterInterface}, crawl
+ * profiles ({@see Entity\CrawlProfile}) with the `app:crawl:*` commands
+ * and the crawl onboarding MCP tools. See docs/ for the details.
  *
  * Configuration (`dmstr_firecrawl`, optional):
  *
@@ -54,7 +56,8 @@ final class FirecrawlBundle extends AbstractBundle
 
     public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
     {
-        // Entities of the bundle: the job reference table Refs\FirecrawlJob.
+        // Entities of the bundle: the job reference table Refs\FirecrawlJob
+        // and CrawlProfile.
         $builder->prependExtensionConfig('doctrine', [
             'orm' => [
                 'mappings' => [

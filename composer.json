@@ -1,6 +1,6 @@
 {
     "name": "dmstr/firecrawl-bundle",
-    "description": "Symfony bundle for self-hosted Firecrawl v2: a `firecrawl` connection type of dmstr/api-configuration-bundle with health probe, a REST client behind an interface with a scriptable test fake, synchronous pass-through resources, a job reference table with background scan and import, crawl profiles with login and file conversion, crawl onboarding MCP tools and an idempotent connection seed command.",
+    "description": "Symfony bundle for self-hosted Firecrawl v2: the `firecrawl` and `file-converter` connection types of dmstr/api-configuration-bundle with health probes, a REST client behind an interface with a scriptable test fake, synchronous pass-through resources, a job reference table with background scan and import, crawl profiles with login and file conversion, crawl onboarding MCP tools and idempotent connection seed commands.",
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": [
@@ -40,6 +40,7 @@
         "symfony/dependency-injection": "^7.4",
         "symfony/doctrine-bridge": "^7.4",
         "symfony/dom-crawler": "^7.4",
+        "symfony/expression-language": "^7.4",
         "symfony/framework-bundle": "^7.4",
         "symfony/http-client": "^7.4",
         "symfony/http-client-contracts": "^3.5",
