@@ -18,6 +18,12 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 
 - `symfony/expression-language` is a direct runtime requirement: every operation uses a `security` expression. It was installed only because dmstr/api-configuration-bundle requires it.
 
+## [0.2.1] - 2026-12-15
+
+### Changed
+
+- Requires `dmstr/openapi-json-schema-bundle` `^0.7.0`; `^0.6` is no longer allowed. It installs only next to the releases of `dmstr/api-configuration-bundle` and `dmstr/symfony-job-queue-bundle` that allow 0.7 as well. Where the bundle queues a job with an operation name (the scan and the import of a Firecrawl job), input that violates the schema is rejected by `dmstr/symfony-job-queue-bundle` with the dependency's `InputValidationException` instead of Symfony's `UnprocessableEntityHttpException`; status code (422) and message are unchanged.
+
 ## [0.2.0] - 2026-12-14
 
 Makes the bundle installable next to the current dmstr dependency lines. It is a minor release because the raised minimums drop the old lines: an application that pins one of the older versions stays on 0.1.0. Upgrade: raise the constraint on this bundle and update the four dmstr bundles together with it (`composer update 'dmstr/*'`), set `api_platform.serializer.hydra_prefix: true` (or switch the discovery filter of dmstr/api-platform-utils-bundle off), run `bin/console cache:pool:clear cache.app` after the update as dmstr/api-configuration-bundle 0.8.0 asks, and follow the upgrade notes in the changelogs of those bundles. No migration of this bundle.
@@ -64,6 +70,7 @@ Initial public release.
 - PHP >= 8.5 with `ext-dom` and `ext-mbstring`, Symfony 7.4, `api-platform/core` >=4.4.8 (^4.4.8), Doctrine ORM 3, Doctrine DBAL 3, PostgreSQL.
 - `dmstr/api-configuration-bundle` ^0.7, `dmstr/api-platform-utils-bundle` ^0.6, `dmstr/openapi-json-schema-bundle` ^0.5, `dmstr/symfony-job-queue-bundle` ^0.6.
 
-[Unreleased]: https://github.com/dmstr/firecrawl-bundle/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/dmstr/firecrawl-bundle/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/dmstr/firecrawl-bundle/releases/tag/0.2.1
 [0.2.0]: https://github.com/dmstr/firecrawl-bundle/releases/tag/0.2.0
 [0.1.0]: https://github.com/dmstr/firecrawl-bundle/releases/tag/0.1.0

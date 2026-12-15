@@ -6,6 +6,13 @@
 
 Steps for the releases that need action. All other changes are listed in the [CHANGELOG](../CHANGELOG.md).
 
+## 0.2.0 to 0.2.1
+
+0.2.1 requires `dmstr/openapi-json-schema-bundle` ^0.7.0; ^0.6 is no longer allowed. The bundle has no migration in this release.
+
+1. Update the dmstr bundles together: `composer update 'dmstr/*'`. 0.7 installs only next to the releases of `dmstr/api-configuration-bundle` and `dmstr/symfony-job-queue-bundle` that allow it as well.
+2. Code that catches the exception of a rejected job input: where the bundle queues a job with an operation name (the scan and the import of a Firecrawl job), dmstr/symfony-job-queue-bundle now throws the `InputValidationException` of dmstr/openapi-json-schema-bundle instead of Symfony's `UnprocessableEntityHttpException`. Status code (422) and message are unchanged.
+
 ## 0.1.x to 0.2.0
 
 0.2.0 raises the dmstr dependencies to `dmstr/api-configuration-bundle` ^0.9, `dmstr/api-platform-utils-bundle` ^0.11, `dmstr/openapi-json-schema-bundle` ^0.6 and `dmstr/symfony-job-queue-bundle` ^0.8. The bundle has no migration in this release.
